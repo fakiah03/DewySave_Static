@@ -1,0 +1,53 @@
+@keyframes float {
+  50% {
+    transform: translateY(-6px) scale(1.014);
+  }
+}
+@keyframes drift {
+  50% {
+    translate: 0 -7px;
+  }
+}
+@keyframes shine {
+  50% {
+    scale: 0.78;
+  }
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes fillJar {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes bounce {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.96);
+  }
+  60% {
+    transform: translateY(-6px);
+  }
+}
+.bounce,
+.badge:not(.locked) {
+  animation: bounce 0.55s ease-out;
+}
+@keyframes fall {
+  to {
+    transform: translateY(115vh) rotate(390deg);
+  }
+}
+.still * {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

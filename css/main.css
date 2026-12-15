@@ -1,0 +1,454 @@
+aside {
+  width: var(--side);
+  background: var(--white);
+  border-right: 1px solid var(--edge);
+  position: fixed;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 18px 15px;
+  overflow: auto;
+  z-index: 3;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.62rem;
+  font-weight: 1000;
+  letter-spacing: -1px;
+  margin: 0 8px 38px;
+}
+.brand img {
+  height: 55px;
+}
+nav {
+  display: grid;
+  gap: 9px;
+}
+nav button {
+  justify-content: flex-start;
+  gap: 13px;
+  padding: 14px 15px;
+  font-weight: 700;
+  text-align: left;
+  position: relative;
+}
+nav button svg {
+  width: 21px !important;
+  height: 21px !important;
+}
+nav button.selected {
+  font-weight: 900;
+  background: #a8c6e76b;
+}
+nav .selected:after {
+  content: "✦";
+  position: absolute;
+  right: 13px;
+  color: var(--sun);
+  font-size: 20px;
+  text-shadow: 0 1px var(--brown);
+}
+.spacer {
+  flex: 1;
+}
+.journal {
+  margin: 88px 6px 24px;
+  position: relative;
+  padding: 32px 16px 18px;
+  text-align: center;
+  background: var(--checks), var(--cloud);
+  background-size: 22px 22px;
+  border: 1px solid var(--butter);
+  border-radius: 22px;
+  font-size: 0.9rem;
+  color: var(--brown);
+}
+.journal img {
+  position: absolute;
+  width: 103px;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(100% - 22px);
+}
+.journal b {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 1rem;
+}
+.profile {
+  border-top: 1px solid var(--edge);
+  border-radius: 0;
+  padding: 18px 6px 6px;
+  text-align: left;
+  gap: 12px;
+}
+.profile span {
+  background: var(--cloud);
+  border-radius: 50%;
+  padding: 4px;
+  height: 46px;
+  width: 46px;
+}
+.profile img {
+  height: 100%;
+  margin: auto;
+}
+.profile small {
+  font-weight: 600;
+}
+.bottom {
+  display: none;
+}
+main {
+  margin-left: var(--side);
+  padding: 36px clamp(24px, 3vw, 56px) 60px;
+  display: grid;
+  grid-template-columns: 100%;
+  gap: var(--gap);
+}
+main > * {
+  width: 100%;
+  max-width: 1390px;
+  justify-self: center;
+}
+header {
+  margin-bottom: 4px;
+}
+header p {
+  margin: 4px 0 0;
+  font-size: 1.03rem;
+}
+.sun {
+  font-size: 0.82em;
+  vertical-align: 3px;
+}
+.tools {
+  gap: 14px;
+}
+.tools button {
+  background: var(--white);
+  border: 1px solid var(--edge);
+  box-shadow: var(--shadow);
+  height: 44px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.tools .icon {
+  width: 44px;
+}
+.dot {
+  position: relative;
+}
+.dot:after {
+  content: "";
+  position: absolute;
+  background: var(--sun);
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--white);
+  border-radius: 50%;
+  top: 8px;
+  right: 10px;
+}
+.hero {
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  background:
+    linear-gradient(110deg, #fffefc88, #fffefc36 64%, transparent), var(--blue);
+  border-radius: 28px;
+  border: 1px solid #7fa8d655;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  min-height: 305px;
+  padding: 30px 3.6%;
+}
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--checks);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(
+    105deg,
+    #18365d22,
+    transparent 32%,
+    #18365dbb 75%
+  );
+}
+.clouds {
+  position: absolute;
+  inset: 0 0 0 40%;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 14% 25% at 100% 78%, var(--white) 98%, transparent),
+    radial-gradient(ellipse 15% 24% at 88% 95%, var(--white) 98%, transparent),
+    radial-gradient(ellipse 20% 20% at 66% 103%, var(--white) 98%, transparent),
+    radial-gradient(ellipse 13% 18% at 48% 99%, var(--white) 98%, transparent),
+    radial-gradient(ellipse 20% 16% at 32% 108%, var(--white) 98%, transparent),
+    radial-gradient(ellipse 16% 26% at 103% 104%, var(--white) 98%, transparent);
+  opacity: 0.8;
+}
+.overview {
+  width: 43%;
+  max-width: 440px;
+  z-index: 1;
+}
+.overview > .actions:first-child {
+  font-size: 1.16rem;
+  font-weight: 800;
+  gap: 4px;
+}
+.overview .icon {
+  height: 30px;
+  width: 32px;
+}
+.balance {
+  font-size: clamp(2.5rem, 3.7vw, 3.55rem);
+  font-weight: 850;
+  line-height: 1.24;
+  letter-spacing: -0.045em;
+  margin: 3px 0 16px;
+}
+.overview .row {
+  font-size: 0.94rem;
+}
+.overview .bar {
+  background: var(--white);
+  margin: 7px 0;
+  height: 12px;
+}
+.caption {
+  font-weight: 700;
+}
+.overview > .actions:last-child {
+  margin-top: 23px;
+  gap: 14px;
+}
+.overview > .actions:last-child button {
+  padding: 12px 22px;
+  border-radius: 15px;
+}
+.scene {
+  position: absolute;
+  right: 0;
+  width: 55%;
+  height: 100%;
+  top: 0;
+}
+.buddy,
+.buddy:hover,
+.buddy:active {
+  position: absolute;
+  bottom: 7%;
+  right: 12%;
+  height: 85%;
+  width: 39%;
+  padding: 0;
+  background: none;
+  animation: float 4s ease-in-out infinite;
+}
+.buddy img {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 7px 0 #18365d12);
+}
+.speech {
+  position: absolute;
+  z-index: 1;
+  top: 14%;
+  right: 52%;
+  background: var(--white);
+  border-radius: 22px 22px 4px 22px;
+  text-align: center;
+  max-width: 190px;
+  width: 39%;
+  padding: 15px 15px 12px;
+  font-weight: 800;
+  line-height: 1.32;
+  box-shadow: 0 5px 0 #7fa8d633;
+  transform: rotate(-3deg);
+}
+.speech:after {
+  content: "";
+  position: absolute;
+  right: -14px;
+  bottom: 0;
+  border: 9px solid transparent;
+  border-left-color: var(--white);
+  border-bottom-color: var(--white);
+}
+.speech button {
+  font-size: 0.84rem;
+  padding: 5px 7px;
+  margin: 7px 1px 0;
+}
+.speech button:first-child {
+  background: var(--butter);
+}
+.speech span {
+  font-size: 1.4rem;
+}
+.doodles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.coin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  font: 1000 24px Nunito;
+  width: 45px;
+  height: 46px;
+  color: var(--brown);
+  background: var(--sun);
+  border: 3px solid var(--brown);
+  box-shadow:
+    inset 0 0 0 4px var(--butter),
+    4px 2px var(--brown);
+  border-radius: 50%;
+  transform: rotate(-24deg) scaleX(0.81);
+  left: 23%;
+  bottom: 20%;
+  animation: drift 4s ease-in-out infinite;
+}
+.coin:nth-child(2) {
+  left: 85%;
+  bottom: 66%;
+  transform: scale(0.8) rotate(28deg) scaleX(0.8);
+  animation-delay: -1s;
+}
+.coin:nth-child(3) {
+  left: 7%;
+  bottom: 7%;
+  transform: scale(0.55) rotate(24deg);
+  animation-delay: -2s;
+}
+.doodles b {
+  position: absolute;
+  left: 43%;
+  top: 55%;
+  font-size: 38px;
+  color: var(--sun);
+  -webkit-text-stroke: 1.5px var(--brown);
+  animation: shine 2.5s infinite;
+}
+.doodles b:nth-of-type(2) {
+  top: 52%;
+  left: 90%;
+  font-size: 32px;
+}
+.doodles b:nth-of-type(3) {
+  top: 4%;
+  left: 44%;
+  font-size: 24px;
+}
+.doodles b:nth-of-type(4) {
+  top: 47%;
+  left: 9%;
+  color: var(--white);
+  -webkit-text-stroke: 0;
+}
+.doodles b:nth-of-type(5) {
+  top: 74%;
+  left: 40%;
+  font-size: 22px;
+  color: var(--white);
+  -webkit-text-stroke: 0;
+}
+.doodles svg {
+  position: absolute;
+  width: 32%;
+  bottom: 5%;
+  left: 1%;
+  z-index: -1;
+}
+.stat {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 23px 18px;
+}
+.stat > div:first-child {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 54px;
+  height: 54px;
+  background: color-mix(in srgb, var(--tint) 52%, var(--white));
+  border-radius: 50%;
+}
+.stat svg {
+  fill: var(--tint);
+  stroke-width: 1.8;
+}
+.stat i {
+  position: absolute;
+  right: 0;
+  top: -6px;
+  font-style: normal;
+  color: var(--sun);
+  -webkit-text-stroke: 1px var(--brown);
+}
+.stat small {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.stat strong,
+strong {
+  display: block;
+  font-size: clamp(1.24rem, 1.6vw, 1.65rem);
+  letter-spacing: -0.03em;
+  margin-top: 3px;
+}
+.heading {
+  margin-bottom: 16px;
+}
+.heading svg {
+  stroke: var(--ink);
+  fill: #a8c6e766;
+}
+.heading select {
+  font-size: 0.82rem;
+  padding: 7px 28px 7px 10px;
+}
+.heading label {
+  margin: 0;
+  flex: none;
+}
+.dashboard {
+  grid-template-columns: 0.97fr 1.1fr;
+}
+.empty {
+  text-align: center;
+  padding: 14px 0;
+}
+.empty img {
+  height: 106px;
+  margin: 0 auto 12px;
+}
+.empty p {
+  font-size: 0.95rem;
+  margin: 4px 0 16px;
+}
+.motivation img {
+  float: right;
+}
+.motivation,
+.demo {
+  background: var(--cloud);
+}
+.demo {
+  border-radius: 16px;
+  padding: 10px 18px;
+}
+.plot {
+  height: 270px;
+  position: relative;
+  margin-top: 16px;
+}
